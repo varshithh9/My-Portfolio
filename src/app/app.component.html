@@ -1,0 +1,277 @@
+<div [attr.data-theme]="theme" class="relative min-h-screen overflow-hidden bg-ink">
+  <div class="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[850px]"></div>
+  <div class="glow-orb absolute -right-40 top-20 h-96 w-96 rounded-full bg-violet/20"></div>
+  <div class="glow-orb absolute -left-48 top-[650px] h-96 w-96 rounded-full bg-lime/10"></div>
+
+  <header class="fixed top-0 z-50 w-full border-b border-white/[.07] bg-ink/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#home" class="flex items-center gap-3" (click)="closeMenu()">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime font-extrabold text-ink">V</span>
+        <span class="text-sm font-bold tracking-wide">VARSHITH REDDY<span class="text-lime"></span></span>
+      </a>
+      <nav class="hidden items-center gap-8 md:flex">
+        @for (item of nav; track item.name) {
+          <a [href]="item.link" class="text-xs font-semibold text-white/55 transition hover:text-lime">{{ item.name }}</a>
+        }
+      </nav>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs font-bold text-white/75 transition hover:border-lime hover:text-lime"
+        >
+          @if (theme === "dark") {
+            <app-icon name="sun" [size]="15"></app-icon>
+            <span class="hidden sm:inline">Light mode</span>
+          } @else {
+            <app-icon name="moon" [size]="15"></app-icon>
+            <span class="hidden sm:inline">Dark mode</span>
+          }
+        </button>
+        <a href="#contact" class="hidden items-center gap-2 rounded-full border border-lime/50 px-4 py-2 text-xs font-bold text-lime transition hover:bg-lime hover:text-ink md:flex">
+          Let's talk <app-icon name="arrow-up-right" [size]="14"></app-icon>
+        </a>
+        <button class="text-white md:hidden" (click)="toggleMenu()" aria-label="Toggle menu">
+          @if (menuOpen) {
+            <app-icon name="x" [size]="24"></app-icon>
+          } @else {
+            <app-icon name="menu" [size]="24"></app-icon>
+          }
+        </button>
+      </div>
+    </div>
+    @if (menuOpen) {
+      <nav class="border-t border-white/10 bg-ink px-6 py-4 md:hidden">
+        @for (item of nav; track item.name) {
+          <a [href]="item.link" (click)="closeMenu()" class="block py-3 text-sm text-white/70">{{ item.name }}</a>
+        }
+      </nav>
+    }
+  </header>
+
+  <main>
+    <section id="home" class="relative mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-20 pt-32 sm:px-8">
+      <div class="relative z-10 grid w-full items-center gap-14 lg:grid-cols-[1.25fr_.75fr]">
+        <div class="reveal" data-reveal>
+          <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-lime/25 bg-lime/[.07] px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-lime">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-lime"></span>
+            </span>
+            Software developer · Open to opportunities
+          </div>
+          <p class="mb-4 font-mono text-sm text-white/75">HELLO, I'M</p>
+          <h1 class="hero-name max-w-4xl text-5xl font-extrabold leading-[1.06] tracking-[-.06em] sm:text-7xl xl:text-[88px]">
+            Varshith<br /><span class="gradient-text">Reddy Nuthula.</span>
+          </h1>
+          <h2 class="mt-7 text-xl font-semibold text-white/80 sm:text-2xl">
+            I build things for the <span class="text-lime">web</span> and beyond.
+          </h2>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/50 sm:text-base">
+            Software developer with hands-on AI experience, building applications that solve real problems from start to finish. I enjoy turning ideas into useful, well-structured products.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="group inline-flex items-center gap-3 rounded-full bg-lime px-6 py-3.5 text-sm font-extrabold text-ink transition hover:shadow-glow">
+              Explore my work <app-icon name="arrow-up-right" [size]="17" class="transition group-hover:translate-x-1 group-hover:-translate-y-1"></app-icon>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-bold text-white/75 transition hover:border-white/40 hover:text-white">Get in touch</a>
+          </div>
+          <div class="mt-14 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-white/35">Focus</p>
+              <p class="mt-1 text-sm font-semibold">Software Engineering</p>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-white/35">Based in</p>
+              <p class="mt-1 flex items-center gap-1 text-sm font-semibold"><app-icon name="map-pin" [size]="13" class="text-lime"></app-icon> India</p>
+            </div>
+            <div>
+              
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal class="reveal relative mx-auto w-full max-w-[390px]">
+          <div class="absolute -inset-5 rotate-6 rounded-[2.5rem] border border-lime/20"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#11131d] p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-5">
+              <div class="flex gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#ff6b6b]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#ffd166]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-lime"></span>
+              </div>
+              <span class="font-mono text-[10px] text-white/30">developer.js</span>
+            </div>
+            <div class="py-7 font-mono text-xs leading-8 sm:text-sm">
+              <p class="text-violet">const <span class="text-lime">developer</span> = &#123;</p>
+              <p class="pl-5 text-white/45">name: <span class="text-[#f6c98c]">'Varshith Reddy'</span>,</p>
+              <p class="pl-5 text-white/45">role: <span class="text-[#f6c98c]">'Software Developer'</span>,</p>
+              <p class="pl-5 text-white/45">interests: [</p>
+              <p class="pl-10 text-[#f6c98c]">'Backend', 'AI','Development'</p>
+              <p class="pl-10 text-[#f6c98c]">'Problem Solving'</p>
+              <p class="pl-5 text-white/45">],</p>
+              <p class="pl-5 text-white/45">mindset: <span class="text-[#f6c98c]">'Always learning'</span>,</p>
+              <p class="text-violet">&#125;</p>
+              <p class="mt-5 text-white/25"><span class="text-lime">▍</span> Building what's next...</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 border-t border-white/10 pt-5">
+              <div class="rounded-xl bg-white/[.04] p-3">
+                <p class="font-mono text-xs font-bold text-lime">JAVA</p>
+                <p class="mt-1 text-[9px] text-white/35">Backend</p>
+              </div>
+              <div class="rounded-xl bg-white/[.04] p-3">
+                <p class="font-mono text-xs font-bold text-lime">AI</p>
+                <p class="mt-1 text-[9px] text-white/35">Intelligence</p>
+              </div>
+              <div class="rounded-xl bg-white/[.04] p-3">
+                <p class="font-mono text-xs font-bold text-lime">WEB</p>
+                <p class="mt-1 text-[9px] text-white/35">Interfaces</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-7 -left-8 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#171a27] px-4 py-3 shadow-xl">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-violet/15 text-violet"><app-icon name="sparkles" [size]="18"></app-icon></span>
+            <div>
+              <p class="text-xs font-bold">Curious by nature</p>
+              <p class="text-[10px] text-white/40">Building. Learning. Improving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/35 md:flex">
+        Scroll to explore <app-icon name="arrow-down" [size]="13"></app-icon>
+      </a>
+    </section>
+
+    <section id="about" class="relative mx-auto max-w-7xl px-5 py-28 sm:px-8">
+      <div data-reveal class="reveal grid gap-12 md:grid-cols-[.7fr_1.3fr]">
+        <div>
+          <div class="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[.22em] text-lime"><span class="h-px w-8 bg-lime"></span>01 / About me</div>
+          <h2 class="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">A little about<br /><span class="text-outline">my journey.</span></h2>
+        </div>
+        <div class="max-w-3xl">
+          <p class="text-xl font-semibold leading-9 text-white/85">I’m a developer who likes understanding how things work — from the data layer to the user interface.</p>
+          <p class="mt-6 text-sm leading-8 text-white/50">My journey has taken me through development and AI-powered applications. I’ve worked on projects that solve practical problems, and I’m continuously strengthening my engineering fundamentals as I prepare for the next step in my software career.</p>
+          <p class="mt-4 text-sm leading-8 text-white/50">I value clean problem-solving, learning by building, and creating software that is useful beyond a demo.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="rounded-full border border-white/10 px-4 py-2 text-xs text-white/60">Problem solver</span>
+            <span class="rounded-full border border-white/10 px-4 py-2 text-xs text-white/60">Continuous learner</span>
+            <span class="rounded-full border border-white/10 px-4 py-2 text-xs text-white/60">Builder mindset</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="border-y border-white/[.06] bg-white/[.015] py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div data-reveal class="reveal">
+          <div class="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[.22em] text-lime"><span class="h-px w-8 bg-lime"></span>02 / Toolkit</div>
+          <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Tools I work with<span class="text-lime">.</span></h2>
+            <p class="max-w-sm text-sm leading-7 text-white/45">A growing toolkit across programming, backend systems, frontend development and AI.</p>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          @for (group of skillGroups; track group.title; let i = $index) {
+            <div data-reveal class="reveal card-shine rounded-2xl border border-white/10 bg-panel p-6 transition hover:-translate-y-1 hover:border-lime/30">
+              <div class="mb-8 grid h-11 w-11 place-items-center rounded-xl bg-lime/10 text-lime"><app-icon [name]="group.icon" [size]="20"></app-icon></div>
+              <h3 class="mb-5 text-lg font-bold">{{ group.title }}</h3>
+              <div class="flex flex-wrap gap-2">
+                @for (skill of group.skills; track skill) {
+                  <span class="rounded-lg border border-white/10 bg-white/[.025] px-3 py-2 text-[11px] text-white/65">{{ skill }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mx-auto max-w-7xl px-5 py-28 sm:px-8">
+      <div data-reveal class="reveal">
+        <div class="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[.22em] text-lime"><span class="h-px w-8 bg-lime"></span>03 / Selected work</div>
+        <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Things I’ve built<span class="text-lime">.</span></h2>
+          <p class="max-w-sm text-sm leading-7 text-white/45">Projects that reflect my curiosity for technology and passion for building meaningful AI-powered solutions.</p>
+        </div>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-3">
+        @for (project of projects; track project.number) {
+          <article
+            data-reveal
+            class="reveal card-shine project-card group flex h-full flex-col rounded-2xl border border-white/10 bg-panel p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-white/25"
+          >
+            <div class="mb-10 flex items-center justify-between">
+              <span class="font-mono text-xs text-white/30">{{ project.number }}</span>
+              <span class="project-icon grid h-12 w-12 place-items-center rounded-xl bg-white/[.06] text-lime">
+                <app-icon [name]="project.icon" [size]="22"></app-icon>
+              </span>
+            </div>
+            <p class="font-mono text-[9px] tracking-[.18em] text-lime">{{ project.type }}</p>
+            <h3 class="mt-3 text-2xl font-extrabold tracking-tight">{{ project.title }}</h3>
+            <p class="mt-4 min-h-[88px] text-sm leading-7 text-white/50">{{ project.description }}</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              @for (technology of project.stack; track technology) {
+                <span class="rounded-md bg-white/[.06] px-2.5 py-1.5 text-[10px] text-white/55">{{ technology }}</span>
+              }
+            </div>
+            <div class="mt-8 mt-auto flex items-center justify-between border-t border-white/10 pt-5">
+              <span class="text-[10px] text-white/35">{{ project.detail }}</span>
+              <span class="project-arrow grid place-items-center text-white/35 transition group-hover:text-lime">
+                <app-icon name="arrow-up-right" [size]="17"></app-icon>
+              </span>
+            </div>
+          </article>
+        }
+      </div>
+      
+    </section>
+
+    <section id="journey" class="border-y border-white/[.06] bg-white/[.015] py-28">
+      <div data-reveal class="reveal mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 md:grid-cols-[.7fr_1.3fr]">
+        <div>
+          <div class="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[.22em] text-lime"><span class="h-px w-8 bg-lime"></span>04 / Journey</div>
+          <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Where I’m<br /><span class="text-outline">headed.</span></h2>
+        </div>
+        <div class="relative border-l border-white/10 pl-8">
+          <div class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_18px_#c6f36b]"></div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-lime">Professional milestone</p>
+          <h3 class="mt-3 text-xl font-bold">Infosys — Digital Specialist Engineer</h3>
+          
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/50">Selected for the Digital Specialist Engineer role through the campus hiring process. Looking forward to growing through structured learning, team collaboration and real-world engineering work.</p>
+          <div class="mt-10 h-px w-full bg-white/10"></div>
+          <div class="relative mt-10">
+            <div class="absolute -left-[37px] top-1 h-2 w-2 rounded-full border border-violet bg-ink"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-violet">Education</p>
+            <h3 class="mt-3 text-lg font-bold">B.Tech — GRIET</h3>
+            <p class="mt-2 text-sm leading-7 text-white/50">Gokaraju Rangaraju Institute of Engineering &amp; Technology. Building a foundation in engineering, programming and problem-solving.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="relative mx-auto max-w-7xl px-5 py-32 text-center sm:px-8">
+      <div class="glow-orb absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/15"></div>
+      <div data-reveal class="reveal relative">
+        <div class="mb-5 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[.22em] text-lime"><span class="h-px w-8 bg-lime"></span>05 / Contact<span class="h-px w-8 bg-lime"></span></div>
+        <h2 class="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-[-.05em] sm:text-7xl">Have an idea?<br /><span class="gradient-text">Let’s build it.</span></h2>
+        <p class="mx-auto mt-7 max-w-lg text-sm leading-7 text-white/50">I’m always interested in connecting with developers, exploring ideas and learning about opportunities. Drop me a message.</p>
+        <a href="mailto:varshithreddy487@gmail.com" class="mt-9 inline-flex items-center gap-3 rounded-full bg-lime px-7 py-4 text-sm font-extrabold text-ink transition hover:shadow-glow">
+          <app-icon name="mail" [size]="17"></app-icon> Say hello <app-icon name="arrow-up-right" [size]="16"></app-icon>
+        </a>
+        <div class="mt-12 flex justify-center gap-3">
+          <a href="https://github.com/varshithh9" target="_blank" rel="noreferrer" aria-label="GitHub" class="grid h-12 w-12 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime hover:text-lime"><app-icon name="github" [size]="19"></app-icon></a>
+          <a href="https://www.linkedin.com/in/varshith-reddy-b42536246/" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="grid h-12 w-12 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime hover:text-lime"><app-icon name="linkedin" [size]="19"></app-icon></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[.07] px-5 py-7 sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+      <p class="text-xs text-white/40">© {{ currentYear }} Varshith Reddy Nuthula. Built with curiosity.</p>
+      <a href="#home" class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/40 transition hover:text-lime">Back to top <app-icon name="arrow-up-right" [size]="13"></app-icon></a>
+    </div>
+  </footer>
+</div>
